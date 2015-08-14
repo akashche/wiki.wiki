@@ -132,7 +132,7 @@ On Fedora host QEMU user mode may be not enabled sometimes after the container s
     export TERM=xterm
     sudo dpkg-reconfigure binfmt-support
     # if the above won't help
-    apt-get remove binfmt-support
-    apt-get install binfmt-support
+    apt-get remove qemu binfmt-support qemu-user-static
+    apt-get install qemu binfmt-support qemu-user-static
     # should display `(enabled)`
     update-binfmts --display | grep armhf
