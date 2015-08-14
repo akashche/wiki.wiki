@@ -119,8 +119,20 @@ Get and build IcedTea forest:
     export DISPLAY=:1
     ./build/linux-arm/j2sdk-image/bin/jconsole
 
+Possible problems:
+------------------
+1) intermittent ARM Javac crash on RMI compilation
 
+Workaround is currently unknown.
 
+2) Freetypecheck error on `make sanity`
+  
+On Fedora host QEMU user mode may be not enabled sometimes after the container start, use the following to reenable it:
 
-
-
+    export TERM=xterm
+    sudo dpkg-reconfigure binfmt-support
+    # if the above won't help
+    apt-get remove binfmt-support
+    apt-get install binfmt-support
+    # should display `(enabled)`
+    update-binfmts --display | grep armhf
