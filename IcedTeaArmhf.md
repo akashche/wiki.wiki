@@ -126,3 +126,10 @@ Get and build IcedTea forest:
     make | tee make.log
     export DISPLAY=:1
     ./build/linux-arm/j2sdk-image/bin/jconsole
+
+Links
+-----
+
+ - [QemuUserEmulation](https://wiki.debian.org/QemuUserEmulation)
+ - [UsingMultiArch](https://wiki.linaro.org/Platform/DevPlatform/CrossCompile/UsingMultiArch)
+ - [ArmCrossCompiling](https://wiki.ubuntu.com/Oxide/ArmCrossCompiling)
