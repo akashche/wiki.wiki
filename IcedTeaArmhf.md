@@ -85,6 +85,14 @@ Import and run container image (prepared using the steps above):
     sudo docker run -id --privileged --name container1 -v /tmp/.X11-unix:/tmp/.X11-unix/ name1:tag1 bash
     sudo docker exec -it container1 bash
 
+Ensure that QEMU user mode emulation works:
+
+    export TERM=xterm
+    # should display `(enabled)`
+    update-binfmts --display | grep arm
+    # if not enabled, run this
+    dpkg-reconfigure qemu binfmt-support qemu-user-static
+
 Create user:
 
     adduser armhf
@@ -118,18 +126,3 @@ Get and build IcedTea forest:
     make | tee make.log
     export DISPLAY=:1
     ./build/linux-arm/j2sdk-image/bin/jconsole
-
-Possible problems:
-------------------
-1) intermittent ARM Javac crash on RMI compilation
-
-Workaround is currently unknown.
-
-2) Freetypecheck error on `make sanity`
-  
-On Fedora host QEMU user mode may be not enabled sometimes after the container start, use the following to reenable it:
-
-    export TERM=xterm
-    dpkg-reconfigure qemu binfmt-support qemu-user-static
-    # should display `(enabled)`
-    update-binfmts --display | grep arm
