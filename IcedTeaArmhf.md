@@ -33,7 +33,7 @@ Enable QEMU user mode emulation:
 
 Install cross-compiler
 
-    apt-get install g++-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf mercurial zip unzip
+    apt-get install g++-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf mercurial zip unzip libxi6 libxrender1 libxtst6
     apt-get purge gcc
     apt-get autoremove
 
@@ -47,7 +47,7 @@ Enable armhf arch and install OpenJDK build dependencies:
 
     dpkg --add-architecture armhf
     apt-get update
-    apt-get install libstdc++-4.9-dev:armhf libcups2-dev:armhf libasound2-dev:armhf libfreetype6-dev:armhf libfontconfig1-dev:armhf libgif-dev:armhf libjpeg-dev:armhf libkrb5-dev:armhf liblcms2-dev:armhf libpng12-dev:armhf libsctp-dev:armhf libx11-dev:armhf libxau-dev:armhf libxcb1-dev:armhf libxcomposite-dev:armhf libxcursor-dev:armhf libxdamage-dev:armhf libxdmcp-dev:armhf libxext-dev:armhf libxfixes-dev:armhf libxi-dev:armhf libxinerama-dev:armhf libxkbfile-dev:armhf libxrandr-dev:armhf libxrender-dev:armhf libxt-dev:armhf libxtst-dev:armhf systemtap-sdt-dev:armhf zlib1g-dev:armhf libpcsclite-dev:armhf libffi-dev:armhf
+    apt-get install libstdc++-4.9-dev:armhf libcups2-dev:armhf libasound2-dev:armhf libfreetype6-dev:armhf libfontconfig1-dev:armhf libgif-dev:armhf libjpeg-dev:armhf libkrb5-dev:armhf liblcms2-dev:armhf libpng12-dev:armhf libsctp-dev:armhf libx11-dev:armhf libxau-dev:armhf libxcb1-dev:armhf libxcomposite-dev:armhf libxcursor-dev:armhf libxdamage-dev:armhf libxdmcp-dev:armhf libxext-dev:armhf libxfixes-dev:armhf libxi-dev:armhf libxinerama-dev:armhf libxkbfile-dev:armhf libxrandr-dev:armhf libxrender-dev:armhf libxt-dev:armhf libxtst-dev:armhf systemtap-sdt-dev:armhf zlib1g-dev:armhf libpcsclite-dev:armhf libffi-dev:armhf libatk1.0-0:armhf libcairo2:armhf libgdk-pixbuf2.0-0:armhf libgtk2.0-0:armhf libpango1.0-0:armhf 
 
 Symlink cross-compiler as a default compiler:
 
@@ -94,6 +94,15 @@ Ensure that QEMU user mode emulation works:
     dpkg-reconfigure qemu binfmt-support qemu-user-static
     # if it won't help, run the following on host and repeat
     echo -1 > /proc/sys/fs/binfmt_misc/status
+
+Install dev dependencies manually to build with system GTK/GIO/GCONF:
+
+    mkdir gtkdevdeps
+    cd gtkdevdeps
+    apt-get download libatk1.0:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
+    dpkg -i --force-depends *.deb
+    # to remove manually installed deps run:
+    dpkg -r --force-depends libatk1.0:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
 
 Create user:
 
