@@ -110,7 +110,7 @@ Get and build IcedTea realease:
     curl -LO http://icedtea.classpath.org/download/source/icedtea-2.6.1.tar.xz
     tar xJf icedtea-2.6.1.tar.xz
     cd icedtea-2.6.1
-    export PATH=$PATH:~/bundle/ant/bin:<bundle>/jdk7/bin
+    export PATH=$PATH:~/bundle/ant/bin:~/bundle/jdk7/bin
     export CC=arm-linux-gnueabihf-gcc
     export CXX=arm-linux-gnueabihf-g++
     ~/bundle/scripts/conf-it7.sh
