@@ -92,6 +92,8 @@ Ensure that QEMU user mode emulation works:
     update-binfmts --display | grep arm
     # if not enabled, run this
     dpkg-reconfigure qemu binfmt-support qemu-user-static
+    # if it won't help, run the following on host and repeat
+    echo -1 > /proc/sys/fs/binfmt_misc/status
 
 Create user:
 
@@ -108,10 +110,10 @@ Get and build IcedTea realease:
     curl -LO http://icedtea.classpath.org/download/source/icedtea-2.6.1.tar.xz
     tar xJf icedtea-2.6.1.tar.xz
     cd icedtea-2.6.1
-    export PATH=$PATH:<bundle>/ant/bin:<bundle>/jdk7/bin
+    export PATH=$PATH:~/bundle/ant/bin:<bundle>/jdk7/bin
     export CC=arm-linux-gnueabihf-gcc
     export CXX=arm-linux-gnueabihf-g++
-    <bundle>/scripts/conf-it7.sh
+    ~/bundle/scripts/conf-it7.sh
     make | tee make.log
     export DISPLAY=:1
     ./openjdk.build/j2sdk-image/bin/jconsole
@@ -121,8 +123,8 @@ Get and build IcedTea forest:
     hg clone http://icedtea.classpath.org/hg/icedtea7-forest/
     cd icedtea7-forest
     bash ./get_source.sh
-    . <bundle>/scripts/env-it7-forest.sh
-    cp <bundle>/nss/nss.cfg ./jdk/src/share/lib/security/
+    . ~/bundle/scripts/env-it7-forest.sh
+    cp ~/bundle/nss/nss.cfg ./jdk/src/share/lib/security/
     make | tee make.log
     export DISPLAY=:1
     ./build/linux-arm/j2sdk-image/bin/jconsole
