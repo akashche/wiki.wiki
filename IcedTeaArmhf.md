@@ -86,7 +86,7 @@ Import and run container image (prepared using the steps above):
 Ensure that QEMU user mode emulation works:
 
     export TERM=xterm
-    # should display `(enabled)`
+    # should display "(enabled)"
     update-binfmts --display | grep arm
     # if not enabled, run this
     dpkg-reconfigure qemu binfmt-support qemu-user-static
@@ -97,10 +97,10 @@ Install dev dependencies manually to build with system GTK/GIO/GCONF:
 
     mkdir gtkdevdeps
     cd gtkdevdeps
-    apt-get download libatk1.0:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
+    apt-get download libatk1.0:armhf libatk1.0-dev:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
     dpkg -i --force-depends *.deb
     # to remove manually installed deps run:
-    dpkg -r --force-depends libatk1.0:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
+    dpkg -r --force-depends libatk1.0:armhf libatk1.0-dev:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
 
 Create user:
 
