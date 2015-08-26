@@ -31,7 +31,7 @@ Install QEMU user mode emulation:
 
 Install cross-compiler
 
-    apt-get install g++-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf mercurial zip unzip libxi6 libxrender1 libxtst6
+    apt-get install g++-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf
     apt-get purge gcc
     apt-get autoremove
 
@@ -74,6 +74,10 @@ Symlink it as a default ldd:
     chmod 755 arm-linux-gnueabihf-ldd
     mv ldd ldd.native && ln -s arm-linux-gnueabihf-ldd ldd
 
+Install mercurial, zip and some libs required for boot jdk:
+
+    apt-get install mercurial:amd64 zip:amd64 unzip:amd64 libxi6:amd64 libxrender1:amd64 libxtst6:amd64
+
 Build IcedTea 7
 ---------------
 
@@ -97,10 +101,10 @@ Install dev dependencies manually to build with system GTK/GIO/GCONF:
 
     mkdir gtkdevdeps
     cd gtkdevdeps
-    apt-get download libatk1.0:armhf libatk1.0-dev:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
+    apt-get download libatk1.0-dev:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
     dpkg -i --force-depends *.deb
     # to remove manually installed deps run:
-    dpkg -r --force-depends libatk1.0:armhf libatk1.0-dev:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
+    dpkg -r --force-depends libatk1.0-dev:armhf libpango1.0-dev:armhf libcairo2-dev:armhf libpcre3-dev:armhf libgdk-pixbuf2.0-dev:armhf libpixman-1-dev:armhf libglib2.0-dev:armhf libxcb-render0-dev:armhf libgtk2.0-dev:armhf libxcb-shm0-dev:armhf libharfbuzz-dev:armhf
 
 Create user:
 
