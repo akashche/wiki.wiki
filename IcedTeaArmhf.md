@@ -23,13 +23,11 @@ Append to `/etc/apt/apt.conf.d/01-vendor-ubuntu`
     APT::Get::Install-Recommends "false";
     APT::Get::Install-Suggests "false";
 
-Enable QEMU user mode emulation:
+Install QEMU user mode emulation:
 
     apt-get update
     apt-get upgrade
     apt-get install qemu binfmt-support qemu-user-static
-    sudo dpkg-reconfigure binfmt-support
-    # update-binfmts --display
 
 Install cross-compiler
 
