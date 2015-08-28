@@ -97,7 +97,7 @@ Ensure that QEMU user mode emulation works:
     # if it won't help, run the following on host and repeat
     echo -1 > /proc/sys/fs/binfmt_misc/status
 
-Install dev dependencies manually to build with system GTK/GIO/GCONF:
+Install dev dependencies manually to build with system GTK/GIO/GSettings:
 
     mkdir gtkdevdeps
     cd gtkdevdeps
