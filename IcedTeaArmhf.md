@@ -45,7 +45,7 @@ Enable armhf arch and install OpenJDK build dependencies:
 
     dpkg --add-architecture armhf
     apt-get update
-    apt-get install libstdc++-4.9-dev:armhf libcups2-dev:armhf libasound2-dev:armhf libfreetype6-dev:armhf libfontconfig1-dev:armhf libgif-dev:armhf libjpeg-dev:armhf libkrb5-dev:armhf liblcms2-dev:armhf libpng12-dev:armhf libsctp-dev:armhf libx11-dev:armhf libxau-dev:armhf libxcb1-dev:armhf libxcomposite-dev:armhf libxcursor-dev:armhf libxdamage-dev:armhf libxdmcp-dev:armhf libxext-dev:armhf libxfixes-dev:armhf libxi-dev:armhf libxinerama-dev:armhf libxkbfile-dev:armhf libxrandr-dev:armhf libxrender-dev:armhf libxt-dev:armhf libxtst-dev:armhf systemtap-sdt-dev:armhf zlib1g-dev:armhf libpcsclite-dev:armhf libffi-dev:armhf libatk1.0-0:armhf libcairo2:armhf libgdk-pixbuf2.0-0:armhf libgtk2.0-0:armhf libpango1.0-0:armhf 
+    apt-get install libstdc++-4.9-dev:armhf libcups2-dev:armhf libasound2-dev:armhf libfreetype6-dev:armhf libfontconfig1-dev:armhf libgif-dev:armhf libjpeg-dev:armhf libkrb5-dev:armhf liblcms2-dev:armhf libpng12-dev:armhf libsctp-dev:armhf libx11-dev:armhf libxau-dev:armhf libxcb1-dev:armhf libxcomposite-dev:armhf libxcursor-dev:armhf libxdamage-dev:armhf libxdmcp-dev:armhf libxext-dev:armhf libxfixes-dev:armhf libxi-dev:armhf libxinerama-dev:armhf libxkbfile-dev:armhf libxrandr-dev:armhf libxrender-dev:armhf libxt-dev:armhf libxtst-dev:armhf systemtap-sdt-dev:armhf zlib1g-dev:armhf libpcsclite-dev:armhf libffi-dev:armhf libatk1.0-0:armhf libcairo2:armhf libgdk-pixbuf2.0-0:armhf libgtk2.0-0:armhf libpango1.0-0:armhf libattr1-dev:armhf
 
 Symlink cross-compiler as a default compiler:
 
