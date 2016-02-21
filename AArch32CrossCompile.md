@@ -71,11 +71,33 @@ Check that X11 access works (it should work directly on mounted X11 without SSH 
 
 XEyes windows should appear.
 
-Setup QEMU
-----------
+Setup multiarch
+---------------
+
+Enable `armhf` architecture:
+
+    sudo dpkg --add-architecture armhf
+
+Change `/etc/apt/sources.list`:
+
+    deb [arch=amd64] http://archive.ubuntu.com/ubuntu/ wily main restricted universe multiverse
+    deb [arch=amd64] http://archive.ubuntu.com/ubuntu/ wily-updates main restricted universe multiverse
+    deb [arch=amd64] http://security.ubuntu.com/ubuntu/ wily-security main restricted universe multiverse
+    deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports/ wily main restricted universe multiverse
+    deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports/ wily-updates main restricted universe multiverse
+    deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports/ wily-security main restricted universe multiverse
+
+Update existing packages:
+
+    sudo apt-get update
+    sudo apt-get upgrade -y
+    sudo apt-get autoremove -y
 
 Setup cross-toolchain
 ---------------------
+
+Setup QEMU
+----------
 
 Build OpenJDK
 -------------
