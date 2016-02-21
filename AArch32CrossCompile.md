@@ -156,6 +156,31 @@ Update packages index:
 Setup QEMU
 ----------
 
+Install QEMU user mode emulation:
+
+    sudo apt-get install qemu binfmt-support qemu-user-static
+
+Ensure that QEMU user mode emulation works:
+
+    # should display "(enabled)"
+    sudo update-binfmts --display | grep arm
+    # if not enabled, run this
+    sudo dpkg-reconfigure qemu binfmt-support qemu-user-static
+    # if it won't help, run the following on host and repeat
+    echo -1 > /proc/sys/fs/binfmt_misc/status
+
+Check that QEMU can run our test program:
+
+    ./a.out
+    > /lib/ld-linux-armhf.so.3: No such file or directory
+
+Install missed C and C++ amrhf stdlibs:
+
+    sudo apt-get install libc6:armhf
+    sudo apt-get install libstdc++6:armhf
+    ./a.out
+    > hi
+
 Build OpenJDK
 -------------
 
