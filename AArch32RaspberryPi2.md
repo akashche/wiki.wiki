@@ -11,7 +11,7 @@ Prerequisites
 -------------
 
  * [Raspberry Pi 2 Model B](https://www.raspberrypi.org/products/raspberry-pi-2-model-b/)
- * at least 16GB micro SD card
+ * 16GB micro SD card
  * RJ45 patch cable
  * Wi-Fi router with RJ45 ports
  * Linux host machine
@@ -164,6 +164,7 @@ Setup SSH Server and a user inside the container:
     mkdir .ssh
     echo [your_public_key] > .ssh/authorized_keys
     exit
+    exit
 
 Commit and remove the container:
 
@@ -183,3 +184,9 @@ Check that Ubuntu 15.10 SSH is now available on port `2222`:
 
     ssh -p 2222 alex@192.168.1.16
     > Welcome to Ubuntu 15.10 (GNU/Linux 4.1.17-v7+ armv7l)
+
+References
+----------
+
+ - [Docker Cheat Sheet](https://github.com/wsargent/docker-cheat-sheet)
+ - [How can I resize my / (root) partition?](http://raspberrypi.stackexchange.com/a/501)
