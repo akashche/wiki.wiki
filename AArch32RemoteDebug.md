@@ -91,9 +91,9 @@ In Netbeans perform the following operations:
  - `Debug` -> `Debug Project (jdk8u)`
  - choose `/home/alex/jdk8u/build/linux-aarch32-normal-core-slowdebug/jdk/bin/java` -> `OK`
  - `Window` -> `Debugging` -> `Debugger Console`
- - copy `/tmp/gdb-cmds789517431066935845.log` path from that console using Ctrl+Shift+C
+ - copy `/tmp/gdb-cmds789517431066935845.log` path from `Debugger Console` using Ctrl+Shift+C
  - `Window` -> `IDE Tools` -> `Terminal`
- - in terminal -> `tail -f /tmp/gdb-cmds789517431066935845.log`
+ - in `Terminal` -> `tail -f /tmp/gdb-cmds789517431066935845.log` using Ctrl+Shift+V
  - in `Debugger Console` -> `target remote 192.168.1.16:2159`
  - check that `Remote debugging from host 192.168.1.7` is printed on Raspberry where `gdbserver` is running
  - in `Debugger Console` -> `handle SIGSEGV nostop noprint pass`
@@ -102,7 +102,7 @@ In Netbeans perform the following operations:
  - put breakpoint on the first line of `create_initial_thread` function
  - choose `Continue` in top debug panel
 
-JVM will be started on Raspberry and will reach the specified breakpoint on `create_initial_thread` function. After that full debugging functionality will be available in Netbeans UI.
+JVM will be started on Raspberry and will reach the specified breakpoint on `create_initial_thread` function and will wait on it. After that full debugging functionality will be available in Netbeans UI.
 
 UI debugging commands should be issued one by one monitoring the completion of the previous command in `Terminal`.
 
