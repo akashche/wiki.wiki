@@ -76,7 +76,7 @@ Install debugger on Raspberry and check that it works with cross-compiled hotspo
 Start `gdbserver` on port `2159` (this port should be exposed during container creation):
 
     gdbserver :2159 /home/alex/jdk8u/build/linux-aarch32-normal-core-slowdebug/jdk/bin/java
-    > gdbserver :2159 /home/alex/jdk8u/build/linux-aarch32-normal-core-slowdebug/jdk/bin/java
+    > Process /home/alex/jdk8u/build/linux-aarch32-normal-core-slowdebug/jdk/bin/java created; pid = 942
     > Listening on port 2159
 
 Inside Ubuntu 15.10 x86_64 container install `gdb` client:
