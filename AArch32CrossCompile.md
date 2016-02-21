@@ -184,4 +184,26 @@ Install missed C and C++ amrhf stdlibs:
 Build OpenJDK
 -------------
 
+Install OpenJDK build dependencies:
 
+    sudo apt-get install libstdc++-4.9-dev:armhf libcups2-dev:armhf libasound2-dev:armhf libfreetype6-dev:armhf libfontconfig1-dev:armhf libgif-dev:armhf libjpeg-dev:armhf libkrb5-dev:armhf liblcms2-dev:armhf libpng12-dev:armhf libsctp-dev:armhf libx11-dev:armhf libxau-dev:armhf libxcb1-dev:armhf libxcomposite-dev:armhf libxcursor-dev:armhf libxdamage-dev:armhf libxdmcp-dev:armhf libxext-dev:armhf libxfixes-dev:armhf libxi-dev:armhf libxinerama-dev:armhf libxkbfile-dev:armhf libxrandr-dev:armhf libxrender-dev:armhf libxt-dev:armhf libxtst-dev:armhf systemtap-sdt-dev:armhf zlib1g-dev:armhf libpcsclite-dev:armhf libffi-dev:armhf libatk1.0-0:armhf libcairo2:armhf libgdk-pixbuf2.0-0:armhf libgtk2.0-0:armhf libpango1.0-0:armhf libattr1-dev:armhf
+
+Install x86_64 OpenJDK 7 to use as a boot JDK:
+
+    sudo apt-get install openjdk-7-jdk
+
+Install mercurial and some utilities and fetch AArch32 OpenJDK sources:
+
+    sudo apt-get install mercurial zip unzip
+    hg clone http://hg.openjdk.java.net/aarch32-port/jdk8u/
+    cd jdk8u
+    bash ./get_source.sh
+
+Configure and make OpenJDK:
+
+    bash ./configure \
+        --openjdk-target=arm-linux-gnueabihf \
+        --with-jvm-variants=core \
+        --with-boot-jdk=/usr/lib/jvm/java-1.7.0-openjdk-amd64
+    make all
+    
