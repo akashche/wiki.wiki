@@ -71,6 +71,68 @@ Check that X11 access works (it should work directly on mounted X11 without SSH 
 
 XEyes windows should appear.
 
+Setup cross-toolchain
+---------------------
+
+Update existing packages:
+
+    sudo apt-get update
+    sudo apt-get upgrade -y
+    sudo apt-get autoremove
+
+Install cross-compiler:
+
+    sudo apt-get install g++-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf
+
+Remove native compiler:
+
+    sudo apt-get purge gcc
+    sudo apt-get autoremove
+
+Symlink cross-compiler as a default compiler:
+
+    cd /usr/bin
+    sudo -s
+    ln -s arm-linux-gnueabihf-g++ g++
+    ln -s arm-linux-gnueabihf-gcc gcc
+    mv ar ar.native && ln -s arm-linux-gnueabihf-ar ar
+    mv as as.native && ln -s arm-linux-gnueabihf-as as
+    mv cpp cpp.native && ln -s arm-linux-gnueabihf-cpp cpp
+    mv ld ld.native && ln -s arm-linux-gnueabihf-ld ld
+    mv objcopy objcopy.native && ln -s arm-linux-gnueabihf-objcopy objcopy
+    mv objdump objdump.native && ln -s arm-linux-gnueabihf-objdump objdump
+    mv ranlib ranlib.native && ln -s arm-linux-gnueabihf-ranlib ranlib
+    mv readelf readelf.native && ln -s arm-linux-gnueabihf-readelf readelf
+    mv size size.native && ln -s arm-linux-gnueabihf-size size
+    mv strings strings.native && ln -s arm-linux-gnueabihf-strings strings
+    mv strip strip.native && ln -s arm-linux-gnueabihf-strip strip
+    exit
+
+Create `/usr/bin/arm-linux-gnueabihf-ldd` with the following contents:
+
+    #!/bin/bash
+    arm-linux-gnueabihf-readelf -a $1 | grep "Shared library:"
+
+Symlink it as a default ldd:
+
+    cd /usr/bin
+    sudo chmod 755 arm-linux-gnueabihf-ldd
+    sudo mv ldd ldd.native && sudo ln -s arm-linux-gnueabihf-ldd ldd
+
+Check that cross-toolchain works:
+
+    echo "#include <iostream>" >> test.cpp
+    echo "int main() {" >> test.cpp
+    echo "std::cout << \"hi\" << std::endl;" >> test.cpp
+    echo "return 0; }" >> test.cpp
+    g++ test.cpp
+    file a.out
+    > a.out: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-armhf.so.3, for GNU/Linux 2.6.32, BuildID[sha1]=44f406ad094c7718c7fdbcfb26becb79165b5c47, not stripped
+    ldd a.out
+    > 0x00000001 (NEEDED)                     Shared library: [libstdc++.so.6]
+    > 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+    > 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+
 Setup multiarch
 ---------------
 
@@ -87,14 +149,9 @@ Change `/etc/apt/sources.list`:
     deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports/ wily-updates main restricted universe multiverse
     deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports/ wily-security main restricted universe multiverse
 
-Update existing packages:
+Update packages index:
 
     sudo apt-get update
-    sudo apt-get upgrade -y
-    sudo apt-get autoremove -y
-
-Setup cross-toolchain
----------------------
 
 Setup QEMU
 ----------
