@@ -206,4 +206,14 @@ Configure and make OpenJDK:
         --with-jvm-variants=core \
         --with-boot-jdk=/usr/lib/jvm/java-1.7.0-openjdk-amd64
     make all
-    
+    > ...
+    > Finished building OpenJDK for target 'all'
+
+Check that it works under QEMU:
+
+    ./build/linux-aarch32-normal-core-release/images/j2sdk-image/bin/java -version
+    > Unable to provide atomic doubleword load.
+    > Unable to provide atomic doubleword store.
+    > openjdk version "1.8.0-internal"
+    > OpenJDK Runtime Environment (build 1.8.0-internal-alex_2016_02_21_18_40-b00)
+    > OpenJDK  VM (build 25.66-b00, interpreted mode)    
