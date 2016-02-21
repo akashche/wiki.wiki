@@ -1,18 +1,23 @@
- ####Goal
+Goal
+----
 
 Setup Ubuntu 15.10 on Raspberry Pi 2 with SSH access.
 
+We will use Raspbian as a host OS and Ubuntu 15.10 as a "guest userspace" running in Docker.
+
 _Note: Raspberry Pi 2 is used in this guide because it is widely available and easy to setup. It may be better to use some other [ARMv7 board supported by Fedora](https://fedoraproject.org/wiki/Architectures/ARM/F23/Installation#Write_U-Boot_to_Media) instead._
 
-####Prerequisites
+Prerequisites
+-------------
 
  * [Raspberry Pi 2 Model B](https://www.raspberrypi.org/products/raspberry-pi-2-model-b/)
  * at least 16GB micro SD card
- * [RJ45 patch cable](www.amazon.com/Belkin-Snagless-Molded-Patch-Cable/dp/B00000JDF5)
+ * RJ45 patch cable
  * Wi-Fi router with RJ45 ports
  * Linux host machine
 
-####Raspbian host setup
+Raspbian host setup
+-------------------
 
 Download latest [Raspbian Jessie](https://www.raspberrypi.org/downloads/) image:
 
@@ -109,7 +114,7 @@ Resize the root partition to use all the space available on the SD card:
 
 Reboot Raspberry:
 
-   sudo init 6
+    sudo init 6
 
 Reconnect to it, complete resizing procedure and reboot again:
 
@@ -120,4 +125,61 @@ Reconnect to it, complete resizing procedure and reboot again:
     > The filesystem on /dev/mmcblk0p2 is now 3891712 (4k) blocks long.
     sudo init 6
 
-####Ubuntu 15.10 guest setup
+Ubuntu 15.10 guest setup
+------------------------
+
+Connect to Raspberry, update packages, install Docker:
+
+    ssh pi@192.168.1.16
+    sudo apt-get update
+    sudo apt-get upgrade -y
+    sudo apt-get install -y docker.io
+
+Download Ubuntu 15.10 image:
+
+    curl -LO http://cloud-images.ubuntu.com/releases/15.10/release/ubuntu-15.10-server-cloudimg-armhf-root.tar.gz
+    > % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+    >                                  Dload  Upload   Total   Spent    Left  Speed
+    > 100  218M  100  218M    0     0  2910k      0  0:01:16  0:01:16 --:--:-- 1633k
+
+Import it into Docker:
+
+    zcat ubuntu-15.10-server-cloudimg-armhf-root.tar.gz | sudo docker import - u1510_clean
+    sudo docker images
+    > REPOSITORY          TAG                 IMAGE ID            CREATED         VIRTUAL SIZE
+    > u1510_clean         latest              130f4b286aad        5 minutes ago       588.9 MB
+
+Run container using this image and login into it:
+
+    sudo docker run -id --privileged --name u1510 u1510_clean bash
+    sudo docker exec -it u1510 bash
+
+Setup SSH Server and a user inside the container:
+
+    mkdir /var/run/sshd
+    dpkg-reconfigure openssh-server
+    adduser alex
+    usermod -a -G sudo alex
+    su - alex
+    mkdir .ssh
+    echo [your_public_key] > .ssh/authorized_keys
+    exit
+
+Commit and remove the container:
+
+    sudo docker commit u1510 u1510_sshd
+    sudo docker kill u1510
+    sudo docker rm u1510
+    sudo docker images
+    > REPOSITORY          TAG                 IMAGE ID            CREATED          VIRTUAL SIZE
+    > u1510_sshd          latest              8549eb63d451        About a minute ago   592.3 MB
+    > u1510_clean         latest              130f4b286aad        17 minutes ago       588.9 MB
+
+Run the container with SSH Server enabled on port `2222` and forwarded port `2159` (to use it for remote debug with `gdbserver` later):
+
+    sudo docker run -id --privileged --name u1510 -p 2222:22 -p 2159:2159 u1510_sshd /usr/sbin/sshd -D
+
+Check that Ubuntu 15.10 SSH is now available on port `2222`:
+
+    ssh -p 2222 alex@192.168.1.16
+    > Welcome to Ubuntu 15.10 (GNU/Linux 4.1.17-v7+ armv7l)
