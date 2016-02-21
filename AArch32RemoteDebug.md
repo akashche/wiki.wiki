@@ -49,3 +49,16 @@ Build will be started inside Netbeans, when it finishes - full code assistance f
     
 Remote debug
 ------------
+
+Login to Ubuntu 15.10 that runs on Raspberry Pi 2:
+
+    ssh -p 2222 alex@192.168.1.16
+    > Welcome to Ubuntu 15.10 (GNU/Linux 4.1.17-v7+ armv7l)
+
+Transfer the whole `/home/alex/jdk8u` directory (including sources and built artifacts) built in x86_64 container to the same path on Raspberry (you may use `scp`, `rsync`, `git` or other tools to achieve this).
+
+Install debugger on Raspberry and check that it works with cross-compiled hotspot:
+
+    sudo apt-get install gdb gdbserver
+    gdb /home/alex/jdk8u/
+
