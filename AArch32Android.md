@@ -85,7 +85,7 @@ Connect and run it:
     > Desktop
     > jdk.zip
     > sdcard
-    unzip jdk1.8.0_65.zip
+    unzip jdk.zip
     > ...
     ./jdk/bin/java -version
     > openjdk version "1.8.0-internal-debug"
