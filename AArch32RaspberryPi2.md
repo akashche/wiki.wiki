@@ -94,7 +94,8 @@ Resize the root partition to use all the space available on the SD card:
     > Partition number (1,2, default 2):
     2
     > Partition 2 has been deleted.
-    > Command (m for help): n
+    > Command (m for help): 
+    n
     > Partition type
     >   p   primary (1 primary, 0 extended, 3 free)
     >   e   extended (container for logical partitions)
