@@ -39,6 +39,10 @@ Prepare environment variables and run `chroot`:
     export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     /system/xbin/chroot /mnt/sdcard/wheezy_armel_buildd /bin/bash -l
 
+Complete debootstrap process:
+
+    /debootstrap/debootstrap --second-stage
+
 Setup SSH server
 ----------------
 
