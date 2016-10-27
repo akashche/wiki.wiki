@@ -28,6 +28,10 @@ Connect to Android device using `adb`:
     adb shell
     su
 
+Stop zygote process:
+
+    stop
+
 Mount sdcard:
 
     /system/xbin/mount -t ext3 /dev/block/mmcblk0p1 /mnt/sdcard
