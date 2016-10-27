@@ -55,3 +55,18 @@ Setup APT repository:
 Install SSH server:
 
     apt-get install openssh-server
+
+
+Setup swap
+----------
+
+In adb shell:
+
+    free
+    /system/xbin/busybox dd if=/dev/zero of=/mnt/sdcard/swap1.swp bs=1M count=1024
+    /system/xbin/busybox dd if=/dev/zero of=/mnt/sdcard/swap2.swp bs=1M count=1024
+    /system/xbin/busybox mkswap /mnt/sdcard/swap1.swp
+    /system/xbin/busybox mkswap /mnt/sdcard/swap2.swp
+    /system/xbin/busybox swapon /mnt/sdcard/swap1.swp
+    /system/xbin/busybox swapon /mnt/sdcard/swap2.swp
+    free
