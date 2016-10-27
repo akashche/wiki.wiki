@@ -35,6 +35,7 @@ Mount sdcard:
 Prepare environment variables and run `chroot`:
 
     for f in dev dev/pts proc sys ; do /system/xbin/mount -o bind /$f /mnt/sdcard/wheezy_armel_buildd/$f ; done
+    /system/xbin/mount --rbind /dev /mnt/sdcard/wheezy_armel_buildd/dev
     export HOME=/root
     export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     /system/xbin/chroot /mnt/sdcard/wheezy_armel_buildd /bin/bash -l
