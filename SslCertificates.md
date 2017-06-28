@@ -3,9 +3,9 @@ Certificates in NSS
 
 [Firefox XPI signing](https://www.mozdevgroup.com/docs/pete/Signing-an-XPI.html).
 
-Certificate must have an attribute `codeSigning` inside `Extended Key Usage` ([rfc5280](http://tools.ietf.org/html/rfc5280#section-4.2.1.12 RFC)).
+Certificate must have `codeSigning` attribute inside `Extended Key Usage`section ([rfc5280](http://tools.ietf.org/html/rfc5280#section-4.2.1.12)).
 
-NSS utilities package in debian [libnss3-tools](http://packages.debian.org/lenny/libnss3-tools)
+NSS utilities package in debian [libnss3-tools](http://packages.debian.org/lenny/libnss3-tools).
 
 Utilities:
  * [certutil](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/tools/NSS_Tools_certutil) ([man](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/Tools/certutil))
