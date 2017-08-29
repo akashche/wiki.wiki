@@ -94,15 +94,26 @@ If older version of Fedora/CentOS is used and yum returns rpm errors:
     rm -f /var/lib/rpm/* # if previous won't work
     rpm -vv --rebuilddb
 
-References
+Import Fedora-Minimal image
+---------------------------
 
-[Docker Cheat Sheet](https://github.com/wsargent/docker-cheat-sheet)
-[Fedora - Docker Documentation](http://docs.docker.com/installation/fedora/)
-[Docker - FedoraProject](https://fedoraproject.org/wiki/Docker)
-[Docker in RHEL introduction](http://developerblog.redhat.com/2014/05/15/practical-introduction-to-docker-containers/)
-[Building Docker Images on Fedora](http://allthingsopen.com/2013/12/19/building-docker-images-on-fedora/)
-[Docker Image Building - Google Docs](https://docs.google.com/document/d/1f8iflnFSZxAU9FhoLQPEVlSKhVPXbtCaqTVPTTJb9yo/edit)
-[docker/mkimage-yum.sh at master](https://github.com/docker/docker/blob/master/contrib/mkimage-yum.sh)
-[Docker - setting the default size of images](http://blog.senthilthecoder.com/post/docker-devicemapper-imagesize/)
-[docker devmapper options](https://github.com/docker/docker/blob/master/daemon/graphdriver/devmapper/README.md#options)
-[Listing one repo with yum](http://www.commandlinefu.com/commands/view/5647/listing-only-one-repository-with-yum)
+    https://dl.fedoraproject.org/pub/fedora/linux/releases/23/Images/armhfp/Fedora-Minimal-armhfp-23-10-sda.raw.xz
+    unxz <image>.xz
+    fdisk -l <image> | grep raw3
+    sudo losetup -r /dev/loop3 <image> -o $((<offset>*512))
+    sudo mount /dev/loop3 /mnt
+    sudo tar --numeric-owner -C /mnt -cpvf - . | sudo docker import - armv7/armhf-fedora
+
+References
+----------
+
+ - [Docker Cheat Sheet](https://github.com/wsargent/docker-cheat-sheet)
+ - [Fedora - Docker Documentation](http://docs.docker.com/installation/fedora/)
+ - [Docker - FedoraProject](https://fedoraproject.org/wiki/Docker)
+ - [Docker in RHEL introduction](http://developerblog.redhat.com/2014/05/15/practical-introduction-to-docker-containers/)
+ - [Building Docker Images on Fedora](http://allthingsopen.com/2013/12/19/building-docker-images-on-fedora/)
+ - [Docker Image Building - Google Docs](https://docs.google.com/document/d/1f8iflnFSZxAU9FhoLQPEVlSKhVPXbtCaqTVPTTJb9yo/edit)
+ - [docker/mkimage-yum.sh at master](https://github.com/docker/docker/blob/master/contrib/mkimage-yum.sh)
+ - [Docker - setting the default size of images](http://blog.senthilthecoder.com/post/docker-devicemapper-imagesize/)
+ - [docker devmapper options](https://github.com/docker/docker/blob/master/daemon/graphdriver/devmapper/README.md#options)
+ - [Listing one repo with yum](http://www.commandlinefu.com/commands/view/5647/listing-only-one-repository-with-yum)
