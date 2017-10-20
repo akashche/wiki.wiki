@@ -12,9 +12,20 @@ Setup
 Import/export
 -------------
 
-Import qcow2 image:
+Import `.qcow2` image:
 
     virt-tar-out -a image.qcow2 / - | sudo docker import - name1:tag1
+
+Import compressed `.img` iamge:
+
+    tar xzvf image.tar.gz
+    mkdir mount_point
+    sudo mount -o loop image.img mount_point/
+    cd mount_point
+    sudo tar --numeric-owner -cvf ../docker.tar .
+    cd ..
+    sudo umount mount_point
+    cat docker.tar | sudo docker import - name1:tag1 
 
 Export container (not an image):
 
